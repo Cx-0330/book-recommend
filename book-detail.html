@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="查看图书详情、馆藏位置、读者评价，并获取相似图书推荐。">
+  <title>图书详情 · 书香云图</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="book-detail">
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container detail-wrap">
+      <nav class="breadcrumb breadcrumb-dark" id="detailBreadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a> <span>/</span>
+        <a href="search.html">图书检索</a> <span>/</span>
+        <span>图书详情</span>
+      </nav>
+
+      <section class="detail-panel">
+        <div class="detail-main" id="detailMain"></div>
+      </section>
+
+      <div class="detail-body">
+        <section class="detail-content">
+          <div class="tab-nav" role="tablist" aria-label="图书详情标签">
+            <button class="is-active" type="button" role="tab" aria-selected="true" data-tab="intro">内容简介</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="catalog">目录</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="reviews">读者评价 <span id="reviewTabCount"></span></button>
+          </div>
+          <div class="tab-panel" id="introPanel"></div>
+          <div class="tab-panel is-hidden" id="catalogPanel"></div>
+          <div class="tab-panel is-hidden" id="reviewsPanel"></div>
+        </section>
+
+        <aside class="detail-side" aria-label="借阅与推荐信息">
+          <section class="side-panel">
+            <h3>馆藏位置</h3>
+            <div class="shelf-map"><span class="shelf-marker" id="shelfMarker">A-03</span></div>
+            <div class="side-note" id="shelfInfo"></div>
+          </section>
+          <section class="side-panel">
+            <h3>借阅须知 <a href="help.html#rules">查看全部</a></h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="side-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>借期 30 天，可在线续借 2 次，每次 30 天。</span>
+              </div>
+              <div class="side-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                <span>请携带校园卡到自助借还机办理取书。</span>
+              </div>
+              <div class="side-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>逾期将暂停借阅权限，寒暑假借期自动顺延。</span>
+              </div>
+            </div>
+          </section>
+          <section class="side-panel">
+            <h3>喜欢这本书的人还在看</h3>
+            <div id="sideRelated"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="section-tight" aria-labelledby="similarTitle" style="padding-bottom:0">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">YOU MAY ALSO LIKE · 协同推荐</span>
+            <h2 id="similarTitle">读过这本书的人，也喜欢这些</h2>
+            <p>基于分类、主题标签与相似读者行为综合排序</p>
+          </div>
+          <a class="section-link" href="search.html?category=">发现更多
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="book-grid" id="similarGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/book-detail.js" defer></script>
+</body>
+</html>

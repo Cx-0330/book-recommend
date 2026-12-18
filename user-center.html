@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="书香云图个人中心：管理借阅、收藏、浏览历史、书评与推荐偏好。">
+  <title>个人中心 · 书香云图</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="user-page" data-page="user-center">
+  <div id="siteHeader"></div>
+
+  <section class="user-hero">
+    <div class="container">
+      <div class="user-hero-top">
+        <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a> / 个人中心</nav>
+        <div class="user-hero-stats" id="userHeroStats"></div>
+      </div>
+      <div class="user-profile" id="userProfile"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="user-layout">
+      <aside class="user-side" aria-label="个人中心导航">
+        <button class="user-nav-item is-active" type="button" data-section="overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+          阅读总览
+        </button>
+        <button class="user-nav-item" type="button" data-section="borrows">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          我的借阅 <span class="nav-count" id="navBorrowCount">0</span>
+        </button>
+        <button class="user-nav-item" type="button" data-section="favorites">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          我的收藏 <span class="nav-count" id="navFavCount">0</span>
+        </button>
+        <button class="user-nav-item" type="button" data-section="history">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          浏览历史 <span class="nav-count" id="navBrowseCount">0</span>
+        </button>
+        <button class="user-nav-item" type="button" data-section="reviews">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 21l2-4.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          评分与书评 <span class="nav-count" id="navReviewCount">0</span>
+        </button>
+        <button class="user-nav-item" type="button" data-section="preferences">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          推荐偏好
+        </button>
+        <div class="user-nav-foot">
+          <button class="user-nav-item" type="button" id="logoutBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+            退出登录
+          </button>
+        </div>
+      </aside>
+
+      <div class="user-main">
+        <section class="user-panel-section is-active" data-panel="overview">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>阅读总览</h2><p>你的每一次阅读，都在让推荐变得更准确</p></div>
+              <button class="btn btn-sm" type="button" id="editProfileBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                编辑资料
+              </button>
+            </div>
+            <div class="stats-grid" id="statsGrid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>正在阅读</h2><p>到期前 3 天会通过站内消息提醒你</p></div>
+              <button class="btn btn-sm btn-ghost" type="button" data-goto="borrows">全部借阅 →</button>
+            </div>
+            <div id="currentBorrows"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>为你更新</h2><p>根据最近浏览与收藏重新计算</p></div>
+              <a class="btn btn-sm btn-ghost" href="index.html#recommend">更多推荐 →</a>
+            </div>
+            <div class="book-grid user-center-grid" id="overviewRecs"></div>
+          </div>
+        </section>
+
+        <section class="user-panel-section" data-panel="borrows">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>我的借阅</h2><p>借期 30 天，可续借 2 次；逾期将暂停借阅权限</p></div>
+              <a class="btn btn-sm btn-primary" href="search.html">去借新书</a>
+            </div>
+            <div class="sort-tabs" id="borrowTabs" style="width:fit-content;margin-bottom:18px">
+              <button class="is-active" type="button" data-borrow-filter="all">全部</button>
+              <button type="button" data-borrow-filter="active">借阅中</button>
+              <button type="button" data-borrow-filter="returned">已归还</button>
+            </div>
+            <div id="borrowList"></div>
+          </div>
+        </section>
+
+        <section class="user-panel-section" data-panel="favorites">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>我的收藏</h2><p>收藏会作为推荐的重要兴趣信号</p></div>
+              <a class="btn btn-sm btn-ghost" href="search.html">发现更多 →</a>
+            </div>
+            <div class="book-grid user-center-grid" id="favoritesGrid"></div>
+          </div>
+        </section>
+
+        <section class="user-panel-section" data-panel="history">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>浏览历史</h2><p id="historySubtitle">最近 30 天的浏览记录</p></div>
+              <button class="btn btn-sm btn-danger" type="button" id="clearHistory">清空历史</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </section>
+
+        <section class="user-panel-section" data-panel="reviews">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>我的评分与书评</h2><p>写下真实感受，帮助更多同学找到好书</p></div>
+              <a class="btn btn-sm btn-ghost" href="search.html">去写书评 →</a>
+            </div>
+            <div id="myReviews"></div>
+          </div>
+        </section>
+
+        <section class="user-panel-section" data-panel="preferences">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>推荐偏好</h2><p>告诉我们你对什么感兴趣，推荐会更贴近你</p></div>
+            </div>
+            <div class="preference-intro">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5Z"/><path d="M5 16.5 4 19l-2.5 1L4 21l1 2.5L6 21l2.5-1L6 19Z"/></svg>
+              <div><strong>个性化推荐已开启</strong><p>系统会综合你的借阅、收藏、浏览与评分记录，生成「为你推荐」书单。偏好学科拥有更高权重。</p></div>
+            </div>
+            <div class="pref-group">
+              <h3>我感兴趣的学科</h3>
+              <div class="pref-chips" id="prefChips"></div>
+            </div>
+            <div class="pref-group">
+              <h3>推荐设置</h3>
+              <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden">
+                <div class="switch-row" style="padding:13px 15px;border-bottom:1px solid #f1f3f7">
+                  <div><strong style="font-size:11px">开启个性化推荐</strong><div style="color:var(--muted);font-size:9px;margin-top:2px">关闭后首页仍展示热门与高分图书</div></div>
+                  <label class="switch"><input type="checkbox" id="prefPersonalized"><span class="switch-track"></span></label>
+                </div>
+                <div class="switch-row" style="padding:13px 15px;border-bottom:1px solid #f1f3f7">
+                  <div><strong style="font-size:11px">借阅到期提醒</strong><div style="color:var(--muted);font-size:9px;margin-top:2px">到期前 3 天发送站内消息</div></div>
+                  <label class="switch"><input type="checkbox" id="prefBorrowNotice"><span class="switch-track"></span></label>
+                </div>
+                <div class="switch-row" style="padding:13px 15px">
+                  <div><strong style="font-size:11px">新书与活动通知</strong><div style="color:var(--muted);font-size:9px;margin-top:2px">每周推送一次新书与读书活动</div></div>
+                  <label class="switch"><input type="checkbox" id="prefEmailNotice"><span class="switch-track"></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="pref-save">
+              <button class="btn btn-primary" type="button" id="savePrefs">保存偏好设置</button>
+              <span>偏好修改后，首页推荐将在下次刷新时更新</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/user-center.js" defer></script>
+</body>
+</html>

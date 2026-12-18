@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560" role="img" aria-label="银河帝国封面">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#201a36"/><stop offset="1" stop-color="#51457e"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".035"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="420" height="560" fill="url(#bg)"/>
+  
+  <g fill="none" stroke="#e2c9ff" opacity=".4">
+    <ellipse cx="322" cy="158" rx="120" ry="42" transform="rotate(-24 322 158)" />
+    <ellipse cx="322" cy="158" rx="94" ry="32" transform="rotate(28 322 158)" opacity=".7" />
+    <circle cx="322" cy="158" r="35" fill="#e2c9ff" opacity=".16" />
+  </g>
+  <g fill="#fbf5ff" opacity=".6">
+    <circle cx="90" cy="85" r="2" /><circle cx="180" cy="55" r="1.4" />
+    <circle cx="370" cy="70" r="2.2" /><circle cx="60" cy="215" r="1.4" />
+    <circle cx="250" cy="390" r="1.8" /><circle cx="390" cy="300" r="1.4" />
+  </g>
+  <rect width="18" height="560" fill="url(#spine)"/>
+  <g opacity=".62">
+    <text x="46" y="58" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4" fill="#e2c9ff">SGU LIBRARY</text>
+    <text x="46" y="78" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="10" letter-spacing="2" fill="#fbf5ff" opacity=".7">07 / 科普</text>
+  </g>
+  <line x1="46" y1="96" x2="374" y2="96" stroke="#e2c9ff" opacity=".32"/>
+  <text x="46" y="276" font-family="Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="64" font-weight="700" letter-spacing="1" fill="#fbf5ff">银河帝国</text>
+<text x="46" y="352" font-family="Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-size="64" font-weight="700" letter-spacing="1" fill="#fbf5ff">基地</text>
+
+  <line x1="46" y1="416" x2="120" y2="416" stroke="#e2c9ff" stroke-width="2"/>
+  <text x="46" y="448" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" letter-spacing="1" fill="#fbf5ff" opacity=".88">艾萨克·阿西莫夫</text>
+  <text x="46" y="510" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="3" fill="#fbf5ff" opacity=".42">HECHUAN UNIVERSITY OF SCIENCE</text>
+  <g transform="translate(340 496)" opacity=".55">
+    <rect width="44" height="28" fill="none" stroke="#e2c9ff"/>
+    <path d="M5 6 v16 M9 6 v16 M14 6 v10 M18 6 v16 M23 6 v16 M27 6 v10 M32 6 v16 M37 6 v16" stroke="#e2c9ff" stroke-width="1.3"/>
+  </g>
+  <rect width="420" height="560" fill="#fff" filter="url(#grain)" opacity=".08"/>
+</svg>

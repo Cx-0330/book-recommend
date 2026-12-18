@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="检索书香云图馆藏，按分类、出版时间、评分与可借状态筛选图书。">
+  <title>图书检索 · 书香云图</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a> / <span>图书检索</span></div>
+        <h1 id="searchPageTitle">在 8.6 万册馆藏中，找到你的那本书</h1>
+        <p>支持按书名、作者、ISBN、出版社与关键词检索，结果可按热度、评分与出版时间排序。</p>
+        <form class="search-page-form" id="pageSearchForm" role="search">
+          <div class="input-shell">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input class="input" type="search" id="pageSearchInput" name="q" placeholder="输入书名、作者、ISBN 或关键词，如「计算机系统」" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit">检索馆藏</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="search-layout">
+        <aside class="filter-panel" id="filterPanel" aria-label="筛选条件">
+          <div class="filter-head">
+            <strong>筛选条件</strong>
+            <button type="button" id="resetFilters">重置全部</button>
+          </div>
+          <div class="filter-group">
+            <div class="filter-title">图书分类 <span id="categorySelectedCount" style="color:var(--muted-2);font-weight:400">可多选</span></div>
+            <div class="filter-options" id="categoryFilters"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-title">精确检索</div>
+            <div class="filter-inputs">
+              <label for="authorFilter">作者</label>
+              <input class="filter-input" type="text" id="authorFilter" placeholder="如 余华 / Cormen">
+              <label for="isbnFilter">ISBN</label>
+              <input class="filter-input" type="text" id="isbnFilter" placeholder="输入完整或部分 ISBN">
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-title">借阅状态</div>
+            <div class="switch-row">
+              <span>仅显示当前可借</span>
+              <label class="switch">
+                <input type="checkbox" id="availableOnly">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-title">出版时间</div>
+            <div class="filter-chips" id="yearFilters">
+              <button class="filter-chip is-active" type="button" data-year="">全部</button>
+              <button class="filter-chip" type="button" data-year="recent">2024–2026</button>
+              <button class="filter-chip" type="button" data-year="mid">2020–2023</button>
+              <button class="filter-chip" type="button" data-year="old">2015–2019</button>
+              <button class="filter-chip" type="button" data-year="classic">2015 以前</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-title">读者评分</div>
+            <div class="filter-chips" id="ratingFilters">
+              <button class="filter-chip is-active" type="button" data-rating="">不限</button>
+              <button class="filter-chip" type="button" data-rating="9">9.0 分以上</button>
+              <button class="filter-chip" type="button" data-rating="8.5">8.5 分以上</button>
+              <button class="filter-chip" type="button" data-rating="8">8.0 分以上</button>
+            </div>
+          </div>
+          <div style="padding-top:14px;border-top:1px solid #f0f2f6">
+            <p style="font-size:9px;color:var(--muted);line-height:1.8;display:flex;gap:6px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="flex:0 0 auto;margin-top:2px;color:var(--blue)"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              馆藏状态每 10 分钟同步一次，实际可借数量以借阅台为准。
+            </p>
+          </div>
+        </aside>
+        <div class="filter-mobile-overlay" id="filterOverlay"></div>
+
+        <div class="results-area">
+          <div class="results-toolbar">
+            <div style="display:flex;align-items:center;gap:9px">
+              <button class="btn btn-sm filter-mobile-btn" type="button" id="openFilters">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg>
+                筛选
+              </button>
+              <p class="results-count">共找到 <strong id="resultCount">0</strong> 种图书</p>
+            </div>
+            <div class="sort-tabs" role="tablist" aria-label="排序方式">
+              <button class="is-active" type="button" data-sort="relevance">综合排序</button>
+              <button type="button" data-sort="heat">借阅热度</button>
+              <button type="button" data-sort="rating">读者评分</button>
+              <button type="button" data-sort="new">最新出版</button>
+            </div>
+          </div>
+          <div class="active-filters" id="activeFilters"></div>
+          <div class="book-grid search-book-grid" id="resultGrid"></div>
+          <div class="pagination" id="pagination" aria-label="分页"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/search.js" defer></script>
+</body>
+</html>

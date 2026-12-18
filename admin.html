@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="书香云图管理后台：馆藏、读者、借阅审核与智能推荐数据看板。">
+  <title>管理后台 · 书香云图</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body" data-page="admin">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a class="admin-brand" href="index.html">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        </span>
+        <span class="brand-text"><span class="brand-name">书香云图</span><span class="brand-sub">ADMIN CONSOLE</span></span>
+      </a>
+
+      <div class="admin-nav-label">工作台</div>
+      <nav class="admin-nav" aria-label="后台导航">
+        <button class="is-active" type="button" data-admin-section="overview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          数据总览
+        </button>
+        <button type="button" data-admin-section="books">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 18 0"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg>
+          图书管理
+        </button>
+        <button type="button" data-admin-section="users">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          读者管理
+        </button>
+        <button type="button" data-admin-section="borrows">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          借阅管理 <span class="nav-count" id="pendingNavCount">0</span>
+        </button>
+      </nav>
+      <div class="admin-nav-label">智能运营</div>
+      <nav class="admin-nav" aria-label="智能运营导航">
+        <button type="button" data-admin-section="recommend">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5Z"/><path d="M5 16.5 4 19l-2.5 1L4 21l1 2.5L6 21l2.5-1L6 19Z"/><path d="M19 15.5 18 18l-2.5 1L18 20l1 2.5L20 20l2.5-1L20 18Z"/></svg>
+          推荐分析
+        </button>
+        <button type="button" data-admin-section="logs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          操作日志
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-mini-profile">
+          <span class="avatar">王</span>
+          <div><strong>王明远</strong><span>图书馆 · 读者服务部</span></div>
+        </div>
+        <button class="logout-btn" type="button" id="adminLogout">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出管理后台
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="icon-btn admin-mobile-toggle" type="button" id="adminMobileToggle" aria-label="打开菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 id="adminTopTitle">数据总览</h1>
+        <form class="admin-search" id="adminTopSearchForm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="adminTopSearch" placeholder="搜索馆藏、读者或借阅记录">
+        </form>
+        <div class="admin-top-actions">
+          <button class="icon-btn nav-notice" type="button" id="adminNoticeBtn" aria-label="通知">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </button>
+          <button class="icon-btn" type="button" id="adminHelpBtn" aria-label="帮助">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><path d="M12 17h.01"/></svg>
+          </button>
+          <span class="admin-top-divider"></span>
+          <div class="admin-user">
+            <span class="avatar avatar-sm">王</span>
+            <div><strong>王明远</strong><span>超级管理员</span></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-section is-active" data-admin-panel="overview">
+          <div class="admin-page-head">
+            <div>
+              <h2 id="adminGreeting">晚上好，王老师</h2>
+              <p id="adminDate">馆藏与借阅数据每 10 分钟同步一次 · 推荐模型运行正常</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-sm" type="button" id="exportOverview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+                导出报表
+              </button>
+              <button class="btn btn-sm btn-primary" type="button" data-add-book>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                新增图书
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="chart-grid">
+            <section class="chart-card">
+              <div class="chart-head">
+                <div><h3>借阅趋势</h3><p>近 7 天借出与归还册数变化</p></div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot"></span>借出</span>
+                  <span class="legend-item"><span class="legend-dot green"></span>归还</span>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap"><canvas id="borrowTrendChart" aria-label="借阅趋势折线图"></canvas></div>
+            </section>
+            <section class="chart-card">
+              <div class="chart-head">
+                <div><h3>馆藏分类构成</h3><p>按图书种数统计</p></div>
+                <span class="tag tag-blue">8 个分类</span>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut-canvas" style="position:relative">
+                  <canvas id="categoryDonut" aria-label="馆藏分类环形图"></canvas>
+                  <div class="donut-center"><strong id="donutTotal">0</strong><span>种馆藏</span></div>
+                </div>
+                <div class="donut-legend" id="categoryLegend"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="dashboard-lower">
+            <section class="table-card">
+              <div class="table-card-head">
+                <h3>最近借阅动态</h3>
+                <button type="button" data-admin-jump="borrows">查看全部 →</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>读者</th><th>图书</th><th>借出时间</th><th>状态</th></tr></thead>
+                  <tbody id="recentBorrowTable"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="chart-card">
+              <div class="chart-head">
+                <div><h3>实时动态</h3><p>来自馆藏、读者与推荐系统</p></div>
+                <span class="status-dot on">运行中</span>
+              </div>
+              <div class="review-activity" id="activityList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="books">
+          <div class="admin-page-head">
+            <div><h2>图书管理</h2><p>维护馆藏信息、复本数量与上架状态</p></div>
+            <div class="head-actions">
+              <button class="btn btn-sm" type="button" id="importBooks">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg>
+                批量导入
+              </button>
+              <button class="btn btn-sm" type="button" id="exportBooks">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+                导出 CSV
+              </button>
+              <button class="btn btn-sm btn-primary" type="button" data-add-book>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                新增图书
+              </button>
+            </div>
+          </div>
+          <div class="table-card">
+            <div style="padding:15px 18px 0">
+              <div class="admin-toolbar">
+                <div class="search-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                  <input type="search" id="adminBookSearch" placeholder="搜索书名、作者、ISBN">
+                </div>
+                <select class="select" id="adminCategoryFilter" aria-label="按分类筛选">
+                  <option value="">全部分类</option>
+                </select>
+                <select class="select" id="adminStockFilter" aria-label="按库存筛选">
+                  <option value="">全部库存</option>
+                  <option value="available">有可借复本</option>
+                  <option value="out">已借完</option>
+                </select>
+                <div class="spacer"></div>
+                <span style="font-size:9px;color:var(--muted)" id="adminBookCount">共 0 种</span>
+              </div>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>图书信息</th><th>分类</th><th>ISBN</th><th>馆藏 / 可借</th><th>评分</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="adminBookTable"></tbody>
+              </table>
+            </div>
+            <div style="padding:12px 18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:9px;color:var(--muted)" id="adminBookPageInfo"></span>
+              <div class="pagination" id="adminBookPagination" style="margin:0"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="users">
+          <div class="admin-page-head">
+            <div><h2>读者管理</h2><p>查看读者信息、借阅情况与账号状态</p></div>
+            <div class="head-actions">
+              <button class="btn btn-sm" type="button" id="exportUsers">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+                导出名单
+              </button>
+            </div>
+          </div>
+          <div class="table-card">
+            <div style="padding:15px 18px 0">
+              <div class="admin-toolbar">
+                <div class="search-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                  <input type="search" id="adminUserSearch" placeholder="搜索姓名、学号或学院">
+                </div>
+                <select class="select" id="adminUserStatus" aria-label="按账号状态筛选">
+                  <option value="">全部状态</option>
+                  <option value="active">正常</option>
+                  <option value="disabled">已禁用</option>
+                </select>
+                <div class="spacer"></div>
+                <span style="font-size:9px;color:var(--muted)" id="adminUserCount">共 0 位读者</span>
+              </div>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>读者</th><th>学院 / 专业</th><th>联系方式</th><th>在借</th><th>加入时间</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="adminUserTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="borrows">
+          <div class="admin-page-head">
+            <div><h2>借阅管理</h2><p>审核借阅申请，处理逾期记录与归还登记</p></div>
+            <div class="head-actions">
+              <button class="btn btn-sm" type="button" id="borrowRemindAll">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                批量到期提醒
+              </button>
+            </div>
+          </div>
+          <div class="kpi-grid kpi-grid-3" id="borrowKpis"></div>
+          <div class="table-card">
+            <div style="padding:15px 18px 0">
+              <div class="sort-tabs" id="adminBorrowTabs" style="width:fit-content">
+                <button class="is-active" type="button" data-admin-borrow-filter="all">全部</button>
+                <button type="button" data-admin-borrow-filter="pending">待审核</button>
+                <button type="button" data-admin-borrow-filter="overdue">已逾期</button>
+                <button type="button" data-admin-borrow-filter="returned">已归还</button>
+              </div>
+            </div>
+            <div class="admin-table-wrap" style="margin-top:12px">
+              <table class="admin-table">
+                <thead><tr><th>读者</th><th>图书</th><th>借出 / 应还</th><th>续借</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="adminBorrowTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="recommend">
+          <div class="admin-page-head">
+            <div><h2>推荐分析</h2><p>了解推荐模型的覆盖、转化与热门内容表现</p></div>
+            <div class="head-actions">
+              <button class="btn btn-sm" type="button" id="refreshModelBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+                重新计算推荐
+              </button>
+              <button class="btn btn-sm btn-primary" type="button" id="exportRecommend">导出分析</button>
+            </div>
+          </div>
+
+          <div class="recommend-grid">
+            <section class="algorithm-card">
+              <div class="algorithm-top">
+                <div>
+                  <span class="algorithm-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5Z"/><path d="M5 16.5 4 19l-2.5 1L4 21l1 2.5L6 21l2.5-1L6 19Z"/></svg></span>
+                  <h3>基于内容的推荐</h3><p>标签匹配 · 偏好学科加权</p>
+                </div>
+                <div class="algorithm-metric"><strong>82.4%</strong><span>覆盖率</span></div>
+              </div>
+              <div class="algorithm-bars">
+                <div class="algorithm-bar"><div class="algorithm-bar-head"><span>兴趣标签命中</span><b>91%</b></div><div class="track"><span style="width:91%"></span></div></div>
+                <div class="algorithm-bar"><div class="algorithm-bar-head"><span>分类多样性</span><b>76%</b></div><div class="track"><span style="width:76%"></span></div></div>
+                <div class="algorithm-bar"><div class="algorithm-bar-head"><span>冷启动适配</span><b>68%</b></div><div class="track"><span style="width:68%"></span></div></div>
+              </div>
+            </section>
+            <section class="algorithm-card">
+              <div class="algorithm-top">
+                <div>
+                  <span class="algorithm-icon" style="background:var(--green-soft);color:var(--green)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                  <h3>协同过滤</h3><p>相似读者 · 借阅行为相似度</p>
+                </div>
+                <div class="algorithm-metric"><strong>28.7%</strong><span>点击转化</span></div>
+              </div>
+              <div class="algorithm-bars">
+                <div class="algorithm-bar"><div class="algorithm-bar-head"><span>相似读者覆盖率</span><b>74%</b></div><div class="track"><span style="width:74%"></span></div></div>
+                <div class="algorithm-bar"><div class="algorithm-bar-head"><span>推荐准确率</span><b>81%</b></div><div class="track"><span style="width:81%"></span></div></div>
+                <div class="algorithm-bar"><div class="algorithm-bar-head"><span>长尾图书曝光</span><b>63%</b></div><div class="track"><span style="width:63%"></span></div></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="rec-insight">
+            <span class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <div><strong>模型洞察</strong><p>「计算机」与「科普」交叉兴趣读者增长 18%，建议在首页增加跨分类推荐位；《三体》连续 3 周进入协同过滤推荐 Top 3。</p></div>
+            <button class="btn btn-sm" type="button" id="applyInsight">应用到首页</button>
+          </div>
+
+          <div class="chart-grid" style="margin-top:18px">
+            <section class="chart-card">
+              <div class="chart-head"><div><h3>各分类访问量</h3><p>近 7 天分类页面的访问人次</p></div><span class="tag tag-green">较上周 +4.2%</span></div>
+              <div class="chart-canvas-wrap"><canvas id="categoryClickChart" aria-label="分类推荐点击率柱状图"></canvas></div>
+            </section>
+            <section class="chart-card">
+              <div class="chart-head"><div><h3>推荐转化漏斗</h3><p>曝光 → 点击 → 收藏 → 借阅</p></div><span class="tag tag-blue">本周</span></div>
+              <div class="chart-canvas-wrap"><canvas id="conversionChart" aria-label="推荐转化漏斗图"></canvas></div>
+            </section>
+          </div>
+
+          <div class="table-card" style="margin-top:18px">
+            <div class="table-card-head"><h3>推荐图书表现 Top 8</h3><button type="button" id="exportRecommendBooks">导出数据</button></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>排名</th><th>图书</th><th>推荐曝光</th><th>点击</th><th>收藏</th><th>借阅</th><th>转化率</th><th>趋势</th></tr></thead>
+                <tbody id="recommendTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-panel="logs">
+          <div class="admin-page-head">
+            <div><h2>操作日志</h2><p>记录管理员近期对馆藏、读者与借阅的操作</p></div>
+            <button class="btn btn-sm" type="button" id="clearLogs">清空日志</button>
+          </div>
+          <div class="table-card">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>详情</th></tr></thead>
+                <tbody id="logTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/chart.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

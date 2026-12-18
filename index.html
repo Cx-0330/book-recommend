@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="书香云图高校图书智能推荐系统：基于借阅、浏览与收藏行为，为每位读者推荐恰好想读的下一本书。">
+  <meta name="theme-color" content="#10233f">
+  <title>书香云图 · 高校图书智能推荐系统</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <section class="hero-home" aria-labelledby="heroTitle">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="hero-kicker"><span class="pulse"></span> AI RECOMMENDATION · 今日已更新</span>
+            <h1 id="heroTitle">在书海里，<br>遇见<em>恰好</em>的那一本</h1>
+            <p class="hero-sub" id="heroSub">每一本书都值得被看见。我们根据你的借阅、收藏与浏览轨迹，在 8.6 万册馆藏中，为你筛出此刻最适合翻开的那一本。</p>
+            <form class="hero-search" id="heroSearchForm" role="search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input type="search" name="q" id="heroSearchInput" placeholder="想读什么？试试「算法」「余华」或 ISBN" aria-label="搜索图书">
+              <span class="search-divider"></span>
+              <select name="category" id="heroCategory" aria-label="选择分类">
+                <option value="">全部分类</option>
+              </select>
+              <button class="btn btn-primary" type="submit">搜索馆藏</button>
+            </form>
+            <div class="hero-quick">
+              <span>大家都在搜</span>
+              <a href="search.html?q=人工智能">人工智能</a>
+              <a href="search.html?q=余华">余华</a>
+              <a href="search.html?category=考研">考研资料</a>
+              <a href="search.html?q=三体">三体</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong id="statCollection">—</strong><span>馆藏纸本</span></div>
+              <div class="hero-stat"><strong>128<small>人</small></strong><span>今日借阅</span></div>
+              <div class="hero-stat"><strong>96<small>%</small></strong><span>智能匹配度</span></div>
+              <div class="hero-stat"><strong>4.9<small>/5</small></strong><span>读者满意度</span></div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orbit"></div>
+            <div class="book-stack" id="heroBookStack"></div>
+            <div class="hero-float one">
+              <span class="float-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5Z"/><path d="M5 16.5 4 19l-2.5 1L4 21l1 2.5L6 21l2.5-1L6 19Z"/></svg>
+              </span>
+              <div><strong>AI 推荐已就绪</strong><small>基于 25 条阅读行为</small></div>
+            </div>
+            <div class="hero-float two">
+              <span class="float-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+              </span>
+              <div><strong>本周阅读 4.2h</strong><small>超过 78% 的同学</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice-ticker" id="noticeTicker" aria-label="馆内公告轮播">
+        <span class="ticker-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          馆内公告
+        </span>
+        <div class="ticker-viewport" aria-live="polite">
+          <a class="ticker-link" id="tickerLink" href="help.html#notice">
+            <span class="ticker-type" id="tickerType">通知</span>
+            <span class="ticker-text" id="tickerText"></span>
+            <span class="ticker-date" id="tickerDate"></span>
+          </a>
+        </div>
+        <div class="ticker-dots" id="tickerDots" aria-label="公告切换"></div>
+        <button class="ticker-next" type="button" id="tickerNext" aria-label="下一条公告">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="home-layout">
+        <div class="home-main">
+          <section class="section-tight reveal" id="recommend" aria-labelledby="recTitle">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">FOR YOU · 智能推荐</span>
+                <h2 id="recTitle">为你挑选的下一本书</h2>
+                <p id="recSubtitle">融合内容标签与相似读者行为，为你生成个性化书单</p>
+              </div>
+              <div class="rec-toolbar">
+                <span class="rec-context" id="recContext">全馆高口碑精选</span>
+                <button class="refresh-btn" type="button" id="refreshRec">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+                  换一批
+                </button>
+              </div>
+            </div>
+            <div class="book-grid home-rec-grid" id="recommendGrid"></div>
+          </section>
+
+          <section class="section-tight reveal" aria-labelledby="catTitle">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">EXPLORE · 分类灵感</span>
+                <h2 id="catTitle">从兴趣出发，找到你的书架</h2>
+              </div>
+              <a class="section-link" href="search.html">查看全部馆藏
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+          </section>
+
+          <div class="split-sections reveal">
+            <section class="mini-panel" id="hot" aria-labelledby="hotTitle">
+              <div class="side-card-head">
+                <h3 id="hotTitle">本周借阅榜</h3>
+                <a href="search.html?sort=heat">完整榜单 →</a>
+              </div>
+              <div id="hotList"></div>
+            </section>
+            <section class="mini-panel" id="new" aria-labelledby="newTitle">
+              <div class="side-card-head">
+                <h3 id="newTitle">新书上架</h3>
+                <a href="search.html?sort=new">更多新书 →</a>
+              </div>
+              <div class="new-book-list" id="newList"></div>
+            </section>
+          </div>
+
+          <section class="section-tight reveal" aria-labelledby="highTitle" style="padding-bottom:0">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">TOP RATED · 口碑之选</span>
+                <h2 id="highTitle">被同学们反复推荐的好书</h2>
+              </div>
+              <a class="section-link" href="search.html?sort=rating">浏览高分图书
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="book-grid" id="highRatedGrid"></div>
+          </section>
+        </div>
+
+        <aside class="home-side" aria-label="图书馆动态">
+          <section class="home-side-card reveal" id="notices">
+            <div class="side-card-head">
+              <h3>馆内通知</h3>
+              <a href="help.html">全部</a>
+            </div>
+            <div class="notice-list" id="noticeList"></div>
+          </section>
+
+          <section class="home-side-card reveal">
+            <div class="side-card-head">
+              <h3>热门借阅</h3>
+              <a href="search.html?sort=heat">更多</a>
+            </div>
+            <div class="rank-list" id="rankList"></div>
+          </section>
+
+          <section class="reading-card reveal">
+            <span class="eyebrow">READING CHALLENGE</span>
+            <h3>冬日共读计划<br>用 21 天读完一本书</h3>
+            <p>已有 1,284 位同学加入 · 本期共读《人类简史》</p>
+            <div class="reading-progress"><span></span></div>
+            <a href="help.html#events">了解活动详情
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </section>
+        </aside>
+      </div>
+
+      <section class="quote-strip reveal">
+        <div>
+          <blockquote>“读书是在别人思想的帮助下，建立起自己的思想。”</blockquote>
+          <cite>— 尼古拉·鲁巴金</cite>
+        </div>
+        <a class="btn btn-navy" href="register.html">加入书香云图</a>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/index.js" defer></script>
+</body>
+</html>
